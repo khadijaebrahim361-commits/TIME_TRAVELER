@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شهادة مستكشف الزمن</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#21180e;color:#fff2d0;
+ font-family:Tahoma,Arial;text-align:center;padding:25px
+}
+h1{color:#ffd36b}
+input{
+ padding:13px;width:85%;max-width:350px;
+ border-radius:8px;border:2px solid #d6a33f;
+ font-size:17px;text-align:center;margin:10px
+}
+button,a{
+ background:#d6a33f;color:#241707;border:0;
+ border-radius:9px;padding:13px 20px;
+ font-weight:bold;cursor:pointer;margin:8px;
+ text-decoration:none;display:inline-block
+}
+.certificate{
+ max-width:800px;margin:25px auto;padding:35px 20px;
+ background:#fff0c9;color:#49300e;
+ border:12px double #a87527;outline:4px solid #e4bd68;
+ line-height:2
+}
+.certificate h2{font-size:32px;color:#8a5816}
+.student{
+ font-size:30px;font-weight:bold;color:#8a5816;
+ border-bottom:2px solid #a87527;
+ display:inline-block;min-width:220px;padding:5px 20px
+}
+.seal{font-size:48px}
+.small{font-size:14px}
+@media print{
+ body{background:white;padding:0}
+ .no-print{display:none!important}
+ .certificate{margin:15px auto;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="no-print">
+<h1>🏆 شهادة مستكشف الزمن</h1>
+<p>اكتبي اسمك لتحصلي على شهادة رحلتك عبر تاريخ مصر!</p>
+<input id="studentName" type="text" placeholder="اكتبي اسمك هنا">
+<br>
+<button onclick="makeCertificate()">إنشاء الشهادة</button>
+</div>
+
+<div class="certificate" id="certificate">
+<div class="seal">𓂀 🏆 🇪🇬</div>
+<h2>شهادة مستكشف الزمن</h2>
+<h3>TIME TRAVELER</h3>
+<p>تُمنح هذه الشهادة إلى الطالب / الطالبة</p>
+<div class="student" id="nameOnCertificate">اسم المستكشف</div>
+<p>
+تقديرًا لمشاركته المميزة في رحلة عبر تاريخ مصر،
+واكتشافه أسرار الحضارة المصرية القديمة،
+والعصر القبطي، والعصر الإسلامي، ومصر الحديثة.
+</p>
+<h3>🌟 لقب مستكشف التاريخ 🌟</h3>
+<p>نتمنى لك المزيد من المعرفة والاكتشاف!</p>
+<p class="small">مشروع تعليمي: رحلة عبر الزمن في مصر</p>
+<div class="seal">✦ ✦ ✦</div>
+</div>
+
+<div class="no-print">
+<button onclick="window.print()">🖨️ طباعة الشهادة</button>
+<br>
+<a href="index.html">العودة للصفحة الرئيسية</a>
+</div>
+
+<script>
+function makeCertificate(){
+ let name=document.getElementById("studentName").value.trim();
+ if(name===""){
+  alert("من فضلك اكتبي اسمك أولًا!");
+  return;
+ }
+ document.getElementById("nameOnCertificate").textContent=name;
+}
+</script>
+
+</body>
+</html>

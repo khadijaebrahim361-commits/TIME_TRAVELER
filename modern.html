@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة مصر الحديثة</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#14212b;color:#fff;font-family:Tahoma,Arial}
+header{text-align:center;padding:40px 15px;background:linear-gradient(135deg,#163d55,#287c8e)}
+h1,h2{color:#f5d58b}
+nav{text-align:center;background:#102b3a;padding:15px;position:sticky;top:0}
+nav a{color:#f5d58b;text-decoration:none;margin:10px}
+main{max-width:950px;margin:auto;padding:20px}
+.card{background:#243a49;padding:22px;margin:20px 0;border-radius:15px;line-height:2;border:1px solid #6a9eaa}
+button,.home{background:#e7c478;color:#14212b;border:0;padding:12px 20px;border-radius:9px;cursor:pointer;font-weight:bold;margin:6px;text-decoration:none;display:inline-block}
+.result{color:#f5d58b;font-weight:bold}
+footer{text-align:center;padding:25px;background:#102b3a}
+</style>
+</head>
+<body>
+<header>
+<div style="font-size:45px">🇪🇬 🚂 🌍</div>
+<h1>المحطة الرابعة: مصر الحديثة</h1>
+<p>رحلة بين النهضة والتعليم والإنجازات المصرية</p>
+<h3>نقاطك: <span id="score">0</span> ⭐</h3>
+</header>
+<nav>
+<a href="#story">المغامرة</a>
+<a href="#history">التاريخ</a>
+<a href="#development">الإنجازات</a>
+<a href="#quiz">التحدي</a>
+</nav>
+<main>
+<section id="story" class="card">
+<h2>🕰️ وصلنا إلى العصر الحديث!</h2>
+<p>تخرج آلة الزمن من الماضي إلى مصر الحديثة. ترى الشوارع والجامعات والمصانع والمشروعات الكبرى. لكن ما الحكايات التي أوصلت مصر إلى هنا؟</p>
+<button onclick="showStory()">ابدأ المهمة</button>
+<p id="storyText" hidden>مهمتك اكتشاف محطات مهمة في تاريخ مصر الحديث والتعرف على شخصيات وأحداث ساهمت في تطور البلاد.</p>
+</section>
+
+<section id="history" class="card">
+<h2>📜 بداية مرحلة جديدة</h2>
+<p>شهدت مصر خلال القرنين التاسع عشر والعشرين تحولات كبيرة في الإدارة والتعليم والاقتصاد والمواصلات.</p>
+<h2>👑 محمد علي باشا</h2>
+<p>تولى محمد علي حكم مصر عام 1805، وارتبط عهده بإصلاحات في الجيش والتعليم والزراعة والصناعة، وبإرسال بعثات علمية إلى أوروبا.</p>
+<h2>🚂 تطور المواصلات</h2>
+<p>شهدت مصر تطورًا في وسائل النقل والسكك الحديدية، مما ساعد على انتقال الناس والبضائع وربط المدن.</p>
+</section>
+
+<section id="development" class="card">
+<h2>🎓 التعليم والنهضة</h2>
+<p>شهد التعليم توسعًا تدريجيًا، وظهرت مدارس ومؤسسات تعليمية جديدة، وأسهمت الصحافة والطباعة في نشر المعرفة.</p>
+<h2>🏗️ مشروعات وإنجازات</h2>
+<p>تضم مصر الحديثة مشروعات مهمة في مجالات الطاقة والطرق والزراعة والصناعة، ومن أبرزها السد العالي في أسوان الذي ساعد على تنظيم مياه النيل وتوليد الكهرباء.</p>
+<h2>🌍 مصر اليوم</h2>
+<p>مصر دولة ذات تاريخ عريق ومجتمع متنوع، وتواصل العمل في مجالات العلم والثقافة والتنمية والحفاظ على تراثها.</p>
+</section>
+
+<section id="quiz" class="card">
+<h2>🎮 تحدي مستكشف مصر الحديثة</h2>
+<p>1- في أي عام تولى محمد علي حكم مصر؟</p>
+<button onclick="check(1,false)">1882</button>
+<button onclick="check(1,true)">1805</button>
+<button onclick="check(1,false)">1952</button>
+<p id="r1" class="result"></p>
+<p>2- أين يقع السد العالي؟</p>
+<button onclick="check(2,false)">القاهرة</button>
+<button onclick="check(2,true)">أسوان</button>
+<button onclick="check(2,false)">الإسكندرية</button>
+<p id="r2" class="result"></p>
+<p>3- من فوائد السد العالي؟</p>
+<button onclick="check(3,true)">تنظيم مياه النيل وتوليد الكهرباء</button>
+<button onclick="check(3,false)">بناء الأهرامات</button>
+<button onclick="check(3,false)">إنشاء المعابد القديمة</button>
+<p id="r3" class="result"></p>
+<button onclick="finish()">اعرف نتيجتي 🏆</button>
+<p id="final" class="result"></p>
+</section>
+<a class="home" href="index.html">العودة إلى الصفحة الرئيسية</a>
+</main>
+<footer>TIME TRAVELER - رحلة عبر تاريخ مصر 🇪🇬</footer>
+<script>
+let score=0,done={};
+function showStory(){document.getElementById("storyText").hidden=false}
+function check(n,correct){
+let r=document.getElementById("r"+n);
+if(done[n]){r.textContent="أجبتي عن السؤال بالفعل!";return}
+done[n]=true;
+if(correct){score+=10;r.textContent="إجابة صحيحة! +10 نقاط ⭐"}
+else{r.textContent="إجابة غير صحيحة، حاولي مرة أخرى في المرة القادمة!"}
+document.getElementById("score").textContent=score;
+}
+function finish(){
+if(Object.keys(done).length<3){document.getElementById("final").textContent="أجيبي عن الأسئلة الثلاثة أولًا!";return}
+document.getElementById("final").textContent="نتيجتك "+score+" من 30 نقطة! أنتِ مستكشفة رائعة!";
+}
+</script>
+</body>
+</html>

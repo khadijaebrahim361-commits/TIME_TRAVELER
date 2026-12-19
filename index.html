@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIME TRAVELER | رحلة عبر تاريخ مصر</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background: #090b12;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 7%;
+            background: #10131d;
+            border-bottom: 1px solid #b99751;
+        }
+
+        .logo {
+            color: #e6c477;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #e6c477;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            background:
+            linear-gradient(rgba(5,7,13,.65), rgba(5,7,13,.85)),
+            url("https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1600&q=85");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 {
+            color: #e6c477;
+            font-size: clamp(42px, 8vw, 75px);
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 2;
+            max-width: 650px;
+            color: #eeeeee;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 35px;
+            background: #c49b48;
+            color: #090b12;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: .3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #f1d58c;
+            transform: scale(1.07);
+        }
+
+        .section {
+            padding: 70px 7%;
+            text-align: center;
+        }
+
+        .section h2 {
+            color: #e6c477;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .section p {
+            color: #cccccc;
+            line-height: 2;
+        }
+
+        .eras {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: #171b27;
+            border: 1px solid #8d713b;
+            border-radius: 15px;
+            padding: 30px 20px;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #f1d58c;
+        }
+
+        .card .symbol {
+            font-size: 48px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            color: #e6c477;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        footer {
+            background: #10131d;
+            padding: 25px;
+            text-align: center;
+            color: #c49b48;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 5px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">TIME TRAVELER ⏳</div>
+
+        <nav>
+            <a href="#home">الرئيسية</a>
+            <a href="#eras">العصور</a>
+            <a href="#about">عن الرحلة</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>TIME TRAVELER</h1>
+
+        <h2>رحلة عبر الزمن في مصر 🇪🇬</h2>
+
+        <p>
+            هل أنت مستعد لاكتشاف أسرار الحضارة المصرية؟
+            انطلق معنا في رحلة استثنائية عبر آلاف السنين،
+            واكتشف حكايات الملوك والمعابد والحضارات.
+        </p>
+
+        <a href="#eras" class="btn">ابدأ الرحلة الآن ⏳</a>
+    </section>
+
+    <section class="section" id="about">
+        <h2>مرحباً بك أيها المسافر عبر الزمن!</h2>
+
+        <p>
+            هنا لن تقرأ التاريخ فقط، بل ستعيش أحداثه
+            وتكتشف أسراره وتتعرف على عظمة مصر عبر العصور.
+        </p>
+    </section>
+
+    <section class="section" id="eras">
+        <h2>اختر عصرك التاريخي</h2>
+
+        <p>كل عصر يحمل حكاية تستحق الاكتشاف!</p>
+
+        <div class="eras">
+
+            <div class="card">
+                <div class="symbol">𓂀</div>
+                <h3>العصر الفرعوني</h3>
+                <p>اكتشف الأهرامات والفراعنة وأسرار الحضارة القديمة.</p>
+                <a href="pharaonic.html" class="btn">ادخل العصر</a>
+            </div>
+
+            <div class="card">
+                <div class="symbol">✝</div>
+                <h3>العصر القبطي</h3>
+                <p>اكتشف التراث القبطي والأديرة والكنائس التاريخية.</p>
+                <a href="coptic.html" class="btn">ادخل العصر</a>
+            </div>
+
+            <div class="card">
+                <div class="symbol">☪</div>
+                <h3>العصر الإسلامي</h3>
+                <p>اكتشف المساجد والقلاع وروائع العمارة الإسلامية.</p>
+                <a href="islamic.html" class="btn">ادخل العصر</a>
+            </div>
+
+            <div class="card">
+                <div class="symbol">🇪🇬</div>
+                <h3>مصر الحديثة</h3>
+                <p>تعرف على الأحداث والشخصيات التي صنعت مصر الحديثة.</p>
+                <a href="modern.html" class="btn">ادخل العصر</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        TIME TRAVELER © 2026
+        <p>صُنع بحب لاستكشاف تاريخ مصر العظيم 🇪🇬</p>
+    </footer>
+<section style="text-align:center; padding:35px;">
+    <h2>اكتشف المزيد من TIME TRAVELER</h2>
+
+    <a href="map.html" class="btn">
+        🗺️ خريطة مصر التفاعلية
+    </a>
+
+    <a href="certificate.html" class="btn">
+        🏆 احصل على شهادة مستكشف الزمن
+    </a>
+</section>
+</body>
+</html>

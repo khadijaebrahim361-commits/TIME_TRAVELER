@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIME TRAVELER | العصر الفرعوني</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma, Arial, sans-serif;
+    background: #15110c;
+    color: #fff2d0;
+}
+
+header {
+    background: linear-gradient(135deg, #38230d, #91601d);
+    padding: 35px 15px;
+    text-align: center;
+    border-bottom: 3px solid #e8b84d;
+}
+
+header h1 {
+    color: #ffd36b;
+    font-size: 35px;
+    margin: 10px;
+}
+
+header p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+nav {
+    background: #24190e;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: #ffd36b;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+section {
+    max-width: 1050px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+h2 {
+    color: #ffd36b;
+    border-bottom: 2px solid #a77b32;
+    padding-bottom: 12px;
+}
+
+.intro {
+    background: linear-gradient(135deg, #3b2917, #17110b);
+    border: 1px solid #b58b42;
+    border-radius: 18px;
+    padding: 25px;
+    line-height: 2;
+    text-align: center;
+}
+
+.card {
+    background: #2b2116;
+    border: 1px solid #9b7438;
+    border-radius: 15px;
+    padding: 22px;
+    margin: 18px 0;
+    line-height: 2;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #ffd36b;
+}
+
+.symbol {
+    font-size: 42px;
+}
+
+button, .home {
+    background: #d6a33f;
+    color: #241707;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 7px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+button:hover, .home:hover {
+    background: #ffe09a;
+}
+
+.hidden {
+    display: none;
+}
+
+.story {
+    background: #392819;
+    padding: 20px;
+    border-right: 5px solid #e5b64f;
+    border-radius: 10px;
+    line-height: 2;
+    margin-top: 15px;
+}
+
+.question {
+    background: #302316;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 18px 0;
+    line-height: 2;
+}
+
+.result {
+    color: #ffd36b;
+    font-weight: bold;
+    font-size: 19px;
+    margin-top: 15px;
+}
+
+#score {
+    color: #ffd36b;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+footer {
+    background: #24190e;
+    text-align: center;
+    padding: 25px;
+    color: #d7b66f;
+    line-height: 2;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div style="font-size:45px;">𓂀 🏺 𓋹</div>
+    <h1>رحلة إلى مصر الفرعونية</h1>
+    <p>استعدي للسفر عبر الزمن واكتشاف أسرار أعظم حضارة في التاريخ!</p>
+    <p>نقاط المغامر: <span id="score">0</span> ⭐</p>
+</header>
+
+<nav>
+    <a href="#adventure">المغامرة</a>
+    <a href="#pyramids">الأهرامات</a>
+    <a href="#tut">توت عنخ آمون</a>
+    <a href="#writing">الهيروغليفية</a>
+    <a href="#game">التحدي</a>
+</nav>
+
+<section id="adventure">
+    <div class="intro">
+        <h2>🕰️ بوابة الزمن فتحت!</h2>
+        <p>
+        أنتِ الآن داخل آلة الزمن TIME TRAVELER.
+        اختاري وجهتك واستعدي للعودة آلاف السنين إلى الماضي،
+        حيث الملوك والفراعنة والأسرار العجيبة!
+        </p>
+        <button onclick="startAdventure()">ابدئي المغامرة</button>
+        <div id="adventureStory" class="story hidden">
+            فجأة ظهر أمامكِ ضوء ذهبي...
+            وبدأت آلة الزمن تتحرك!
+            فتحتِ عينيكِ لتجدي نفسكِ في مصر القديمة.
+            هناك حارس فرعوني ينتظركِ ومعه خريطة كنز!
+            مهمتكِ: اكتشاف أسرار الحضارة المصرية القديمة.
+        </div>
+    </div>
+</section>
+
+<section id="pyramids">
+    <h2>🏺 المحطة الأولى: سر الأهرامات</h2>
+
+    <div class="card">
+        <div class="symbol">🔺</div>
+        <h3>لماذا بنى المصريون الأهرامات؟</h3>
+        <p>
+        الأهرامات من أشهر الآثار المصرية القديمة.
+        بُنيت لتكون مقابر ملكية ضخمة، اعتقادًا بأهمية الحياة
+        الأخرى بعد الموت. وكانت جزءًا من مجمعات جنائزية
+        تضم منشآت ومبانٍ أخرى.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="symbol">👑</div>
+        <h3>الهرم الأكبر</h3>
+        <p>
+        يقع الهرم الأكبر في الجيزة، وقد بُني للملك خوفو.
+        وهو من عجائب العالم القديم، وما زال يدهش العلماء
+        والزوار بضخامته ودقة بنائه.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="symbol">🧱</div>
+        <h3>كيف بُنيت الأهرامات؟</h3>
+        <p>
+        استخدم المصريون القدماء الأحجار وأدوات البناء
+        وطرقًا هندسية وتنظيمًا دقيقًا للعمل.
+        وما زالت تفاصيل بعض طرق البناء موضع دراسة ونقاش
+        بين الباحثين حتى اليوم.
+        </p>
+    </div>
+</section>
+
+<section id="tut">
+    <h2>👑 المحطة الثانية: لغز توت عنخ آمون</h2>
+
+    <div class="card">
+        <div class="symbol">👑</div>
+        <h3>الملك الصغير</h3>
+        <p>
+        توت عنخ آمون واحد من أشهر ملوك مصر القديمة.
+        تولى الحكم وهو صغير السن، وأصبح اسمه معروفًا
+        في العالم بسبب اكتشاف مقبرته وما احتوته من كنوز.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="symbol">🔍</div>
+        <h3>اكتشاف المقبرة</h3>
+        <p>
+        في عام 1922 اكتشف عالم الآثار هوارد كارتر
+        مقبرة توت عنخ آمون في وادي الملوك بالأقصر.
+        وكان هذا الاكتشاف من أشهر الاكتشافات الأثرية
+        في تاريخ مصر والعالم.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="symbol">✨</div>
+        <h3>القناع الذهبي</h3>
+        <p>
+        من أشهر كنوز المقبرة القناع الجنائزي الذهبي
+        الذي أصبح رمزًا عالميًا للحضارة المصرية القديمة.
+        </p>
+    </div>
+</section>
+
+<section id="writing">
+    <h2>🔐 المحطة الثالثة: سر الكتابة الهيروغليفية</h2>
+
+    <div class="card">
+        <div class="symbol">𓂀 𓋹 𓆣</div>
+        <h3>هل تستطيعين قراءة لغة الفراعنة؟</h3>
+        <p>
+        استخدم المصريون القدماء الكتابة الهيروغليفية
+        لتسجيل النصوص على جدران المعابد والمقابر
+        وعلى مواد مختلفة.
+        وكانت بعض العلامات تمثل أصواتًا،
+        وبعضها يمثل كلمات أو أفكارًا.
+        </p>
+        <p>
+        ساعد حجر رشيد العلماء على فهم الكتابة المصرية القديمة،
+        وكان للعالم الفرنسي شامبليون دور مهم في فك رموزها.
+        </p>
+    </div>
+
+    <div class="question">
+        <h3>🧩 لغز حجر رشيد</h3>
+        <p>ما أهمية حجر رشيد؟</p>
+        <button onclick="checkRiddle(false)">كان خريطة للكنوز</button>
+        <button onclick="checkRiddle(true)">ساعد في فك رموز الكتابة المصرية القديمة</button>
+        <button onclick="checkRiddle(false)">كان كتابًا عن الزراعة</button>
+        <p id="riddleResult" class="result"></p>
+    </div>
+</section>
+
+<section id="game">
+    <h2>🎮 الاختبار النهائي: هل أنتِ خبيرة في الحضارة الفرعونية؟</h2>
+    <p>أجيبي عن الأسئلة واجمعي النقاط لتحصلي على لقب مستكشفة الزمن!</p>
+
+    <div class="question">
+        <h3>السؤال الأول: أين يقع الهرم الأكبر؟</h3>
+        <button onclick="answer(1,false)">في أسوان</button>
+        <button onclick="answer(1,true)">في الجيزة</button>
+        <button onclick="answer(1,false)">في الإسكندرية</button>
+        <p id="result1" class="result"></p>
+    </div>
+
+    <div class="question">
+        <h3>السؤال الثاني: من اكتشف مقبرة توت عنخ آمون؟</h3>
+        <button onclick="answer(2,true)">هوارد كارتر</button>
+        <button onclick="answer(2,false)">نابليون بونابرت</button>
+        <button onclick="answer(2,false)">شامبليون</button>
+        <p id="result2" class="result"></p>
+    </div>
+
+    <div class="question">
+        <h3>السؤال الثالث: ما اسم الكتابة المصرية القديمة؟</h3>
+        <button onclick="answer(3,false)">اللاتينية</button>
+        <button onclick="answer(3,false)">المسمارية</button>
+        <button onclick="answer(3,true)">الهيروغليفية</button>
+        <p id="result3" class="result"></p>
+    </div>
+
+    <div class="question">
+        <h3>السؤال الرابع: لمن بُني الهرم الأكبر؟</h3>
+        <button onclick="answer(4,false)">توت عنخ آمون</button>
+        <button onclick="answer(4,true)">الملك خوفو</button>
+        <button onclick="answer(4,false)">رمسيس الثاني</button>
+        <p id="result4" class="result"></p>
+    </div>
+
+    <button onclick="finishGame()">🏆 اعرفي نتيجتي النهائية</button>
+
+    <div id="finalResult" class="story hidden"></div>
+</section>
+
+<section style="text-align:center;">
+    <h2>🌟 انتهت رحلتنا في العصر الفرعوني!</h2>
+    <p>هل أنتِ مستعدة للانتقال إلى محطة زمنية جديدة؟</p>
+    <a class="home" href="index.html">العودة إلى الصفحة الرئيسية</a>
+</section>
+
+<footer>
+    <p>TIME TRAVELER – رحلة عبر الزمن في مصر</p>
+    <p>مشروع تعليمي للتعرف على تاريخ وحضارة مصر 🇪🇬</p>
+</footer>
+
+<script>
+let score = 0;
+let answered = {};
+let riddleDone = false;
+
+function updateScore() {
+    document.getElementById("score").textContent = score;
+}
+
+function startAdventure() {
+    document.getElementById("adventureStory").classList.remove("hidden");
+}
+
+function checkRiddle(correct) {
+    const result = document.getElementById("riddleResult");
+
+    if (riddleDone) {
+        result.textContent = "لقد أجبتي عن هذا اللغز بالفعل!";
+        return;
+    }
+
+    riddleDone = true;
+
+    if (correct) {
+        result.textContent = "إجابة صحيحة! أحسنتِ، حصلتِ على 10 نقاط ⭐";
+        score += 10;
+    } else {
+        result.textContent = "ليست الإجابة الصحيحة. تذكري أن حجر رشيد ساعد العلماء في فهم الكتابة القديمة.";
+    }
+
+    updateScore();
+}
+
+function answer(number, correct) {
+    const result = document.getElementById("result" + number);
+
+    if (answered[number]) {
+        result.textContent = "أجبتي عن هذا السؤال من قبل!";
+        return;
+    }
+
+    answered[number] = true;
+
+    if (correct) {
+        result.textContent = "إجابة صحيحة! حصلتِ على 10 نقاط ⭐";
+        score += 10;
+    } else {
+        result.textContent = "حاولي مرة أخرى في السؤال القادم! الإجابة غير صحيحة.";
+    }
+
+    updateScore();
+}
+
+function finishGame() {
+    const total = Object.keys(answered).length;
+    const result = document.getElementById("finalResult");
+
+    result.classList.remove("hidden");
+
+    if (total < 4) {
+        result.innerHTML = "لسه فيه أسئلة متبقية! أجيبي عن الأسئلة الأربعة أولًا.";
+        return;
+    }
+
+    let message = "";
+
+    if (score >= 40) {
+        message = "🏆 مذهل! أنتِ مستكشفة زمن محترفة!";
+    } else if (score >= 20) {
+        message = "🌟 أحسنتِ! لديكِ معرفة جميلة بتاريخ مصر.";
+    } else {
+        message = "📚 رحلة جميلة! تعلمي المزيد وحاولي مرة أخرى.";
+    }
+
+    result.innerHTML =
+        "<h2>نتيجتك النهائية: " + score + " نقطة</h2>" +
+        "<p>" + message + "</p>" +
+        "<p>شكرًا لمشاركتك في رحلة الزمن!</p>";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة العصر القبطي</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#17202a;color:#fff;font-family:Tahoma,Arial}
+header{text-align:center;padding:40px 15px;background:linear-gradient(135deg,#25465b,#547d83)}
+h1,h2{color:#f5d58b}
+nav{text-align:center;background:#10202b;padding:15px;position:sticky;top:0}
+nav a{color:#f5d58b;text-decoration:none;margin:10px}
+main{max-width:950px;margin:auto;padding:20px}
+.card{background:#263b48;padding:22px;margin:20px 0;border-radius:15px;line-height:2;border:1px solid #78949a}
+button,.home{background:#e6bd70;color:#17202a;border:0;padding:12px 20px;border-radius:9px;cursor:pointer;font-weight:bold;margin:6px;text-decoration:none;display:inline-block}
+.result{color:#f5d58b;font-weight:bold}
+footer{text-align:center;padding:25px;background:#10202b}
+</style>
+</head>
+<body>
+<header>
+<div style="font-size:45px">✝️ 🏛️ 🇪🇬</div>
+<h1>المحطة الثانية: العصر القبطي</h1>
+<p>رحلة لاكتشاف تاريخ المسيحية في مصر وتراثها العريق</p>
+<h3>نقاطك: <span id="score">0</span> ⭐</h3>
+</header>
+<nav>
+<a href="#story">الحكاية</a>
+<a href="#history">التاريخ</a>
+<a href="#heritage">التراث</a>
+<a href="#quiz">التحدي</a>
+</nav>
+<main>
+<section id="story" class="card">
+<h2>🕰️ بوابة الزمن تفتح من جديد!</h2>
+<p>بعد مغامرتك في العصر الفرعوني، تنتقل آلة الزمن إلى مصر في العصر القبطي. تجد نفسك أمام كنيسة قديمة، وعلى جدرانها رسومات وزخارف تحكي قصصًا من الماضي.</p>
+<button onclick="showStory()">اكتشف رسالتك</button>
+<p id="storyText" hidden>مرحبًا بك في رحلة التراث القبطي! مهمتك اكتشاف الكنائس القديمة والفنون واللغة التي تركت أثرًا مهمًا في تاريخ مصر.</p>
+</section>
+
+<section id="history" class="card">
+<h2>📜 كيف بدأ العصر القبطي؟</h2>
+<p>يرتبط تاريخ مصر القبطي بانتشار المسيحية في مصر خلال القرون الأولى الميلادية. وأصبحت الكنيسة القبطية جزءًا مهمًا من تاريخ المجتمع المصري وهويته الثقافية.</p>
+<h2>🏛️ الكنيسة القبطية</h2>
+<p>للكنيسة القبطية تاريخ طويل، وأسهمت الأديرة والكنائس في الحياة الدينية والثقافية والتعليمية في مصر.</p>
+</section>
+
+<section id="heritage" class="card">
+<h2>🎨 الفن والتراث القبطي</h2>
+<p>يتميز الفن القبطي بالرسومات والزخارف والمنسوجات والأيقونات. وتظهر فيه موضوعات دينية ورموز وأشكال فنية مميزة.</p>
+<h2>🏺 اللغة القبطية</h2>
+<p>اللغة القبطية هي المرحلة الأخيرة من تطور اللغة المصرية القديمة، وكُتبت أساسًا بحروف يونانية مع بعض العلامات الإضافية.</p>
+<h2>⛪ أماكن تاريخية</h2>
+<p>من أشهر المواقع المرتبطة بالتراث القبطي منطقة مصر القديمة بالقاهرة، وتضم كنائس ومواقع تاريخية مهمة مثل الكنيسة المعلقة.</p>
+</section>
+
+<section id="quiz" class="card">
+<h2>🎮 اختبر معلوماتك!</h2>
+<p>1- ما اللغة التي تمثل المرحلة الأخيرة من تطور اللغة المصرية القديمة؟</p>
+<button onclick="check(1,false)">العربية</button>
+<button onclick="check(1,true)">القبطية</button>
+<button onclick="check(1,false)">اللاتينية</button>
+<p id="r1" class="result"></p>
+<p>2- أين تقع الكنيسة المعلقة؟</p>
+<button onclick="check(2,false)">الأقصر</button>
+<button onclick="check(2,true)">مصر القديمة بالقاهرة</button>
+<button onclick="check(2,false)">أسوان</button>
+<p id="r2" class="result"></p>
+<p>3- من عناصر الفن القبطي؟</p>
+<button onclick="check(3,true)">الأيقونات والزخارف</button>
+<button onclick="check(3,false)">الأهرامات</button>
+<button onclick="check(3,false)">المسارح الرومانية فقط</button>
+<p id="r3" class="result"></p>
+<button onclick="finish()">اعرف نتيجتي 🏆</button>
+<p id="final" class="result"></p>
+</section>
+<a class="home" href="index.html">العودة إلى الصفحة الرئيسية</a>
+</main>
+<footer>TIME TRAVELER - رحلة عبر تاريخ مصر 🇪🇬</footer>
+<script>
+let score=0,done={};
+function showStory(){document.getElementById("storyText").hidden=false}
+function check(n,correct){
+let r=document.getElementById("r"+n);
+if(done[n]){r.textContent="أجبتي عن السؤال بالفعل!";return}
+done[n]=true;
+if(correct){score+=10;r.textContent="إجابة صحيحة! +10 نقاط ⭐"}
+else{r.textContent="حاولي مرة أخرى في التحدي القادم!"}
+document.getElementById("score").textContent=score;
+}
+function finish(){
+if(Object.keys(done).length<3){document.getElementById("final").textContent="أجيبي عن الأسئلة الثلاثة أولًا!";return}
+document.getElementById("final").textContent="حصلتِ على "+score+" من 30 نقطة! أحسنتِ يا مستكشفة التاريخ!";
+}
+</script>
+</body>
+</html>
